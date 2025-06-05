@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+</head>
+<body>
+    <h2>Signup Form</h2>
+    <div>
+        <form action="/user" method="post"> 
+    
+            <label for="name">Full name</label>
+            <input type="text" name="name" required id="">
+
+            <label for="email">Email</label>
+            <input type="email" name="email" required id="">
+
+            <label for="password">Password</label>
+            <input type="password" name="password" required id="">
+
+            <input type="submit" value="Signup">
+        </form>
+    </div>
+</body>
+</html>
+
+<!-- 
+
+    This attribute specifies the URL (Uniform Resource Locator) that the form data will be submitted to when the user clicks the submit button.
+
+    In this case, the value "/user" indicates that the form submission will be handled by a route or endpoint defined at /user on the server-side (typically implemented using a framework like Express.js in Node.js).
+
+    When the form is submitted, the browser sends an HTTP request (usually a POST request, as defined by the method attribute) to the specified URL, carrying the form data along with it.
+
+-->
