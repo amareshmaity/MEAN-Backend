@@ -1,0 +1,29 @@
+Prerequisites
+-------------
+    O Install Node.js: Ensure Node.js is installed on your machine. You can download it from nodejs.org.
+    O Install MongoDB: Ensure MongoDB is installed and running. You can download it from mongodb.com.
+
+
+Steps:
+------------------------------------
+Step 1: Create a New Node.js Project
+
+    O Initialize a new Node.js project:
+
+        Make a folder :     > mkdir first-mongodb-project
+        Go inside folder:   > cd first-mongodb-project
+                            > npm init -y
+
+
+
+    O Install the MongoDB Node.js driver: > npm install mongodb
+
+
+
+Step 2: Create a Script to Connect to MongoDB
+
+    > Create a new JavaScript file (e.g., app.js) in your project directory.
+    > Write the code to connect to MongoDB:
+
+
+
