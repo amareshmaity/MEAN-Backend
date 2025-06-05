@@ -1,0 +1,85 @@
+Express JS:
+-----------
+O Express is a web application framework for Node.js. 
+O It provides a robust set of features for building web and mobile applications. 
+O Express is a popular choice for Node.js developers because it is easy to use, flexible, and scalable.
+O It includes features such as routing, middleware, template engines, and more
+
+
+
+Why Express?
+------------
+
+O Express.js is more powerful:
+
+    Express.js includes a number of features that are not available in Node.js, such as routing, middleware, and template engines. These features can make it much easier to build complex web applications.
+
+
+O To simplify routing:
+
+    Express provides a simple and intuitive way to route requests to different handlers. This makes it easy to build complex web applications with multiple pages and resources.
+
+
+O To handle requests:
+
+    Express provides a number of middleware functions that can be used to handle requests before they are routed to a handler. This allows you to perform tasks such as authentication, logging, and error handling.
+
+
+O To render responses:
+
+    Express can be used to render HTML, JSON, and other types of responses. This makes it easy to build web applications that can serve a variety of content.
+
+
+O To build APIs:
+Express can be used to build REST APIs. This makes it easy to create web applications that can be accessed by other applications.
+
+
+
+
+
+
+
+Key Features of Express:
+------------------------
+
+1. Middleware and Routing: 
+
+Define clear pathways (routes) within your application to handle incoming HTTP requests (GET, POST, PUT, DELETE) with ease. Implement reusable functions (middleware) to intercept requests and create responses, adding functionalities like authentication, logging, and data parsing.
+
+
+2. Minimalistic Design: 
+
+Express.js follows a simple and minimalistic design philosophy. This simplicity allows you to quickly set up a server, define routes, and handle HTTP requests efficiently. It’s an excellent choice for building web applications without unnecessary complexity.
+
+
+3. Flexibility and Customization: 
+
+Express.js doesn’t impose a strict application architecture. You can structure your code according to your preferences. Whether you’re building a RESTful API or a full-fledged web app, Express.js adapts to your needs.
+
+
+4. Templating Power: 
+Incorporate templating engines like Jade or EJS to generate dynamic HTML content, enhancing user experience.
+
+
+5. Static File Serving:
+Effortlessly serve static files like images, CSS, and JavaScript from a designated directory within your application.
+
+
+6. Node.js Integration: 
+
+Express.js seamlessly integrates with the core functionalities of Node.js, allowing you to harness the power of asynchronous programming and event-driven architecture.
+
+
+
+
+
+Node vs Express:
+----------------
+https://www.geeksforgeeks.org/node-js-vs-express-js/
+
+
+
+
+How to use?
+-----------
+npm install express
