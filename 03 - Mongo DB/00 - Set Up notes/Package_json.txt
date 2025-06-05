@@ -1,0 +1,3 @@
+Suppose you don't have node modules in a directory, Now you want to install all dependcies which are available in package.json files, so you should install those packages to get node modules.
+
+command: npm install

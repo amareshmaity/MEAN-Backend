@@ -1,0 +1,20 @@
+How to use?
+-----------
+O Download and install mongoshell from: https://www.mongodb.com/try/download/shell
+O Run the mongosh command prompt: Search in windows search bar for "mongosh" and open it
+
+
+Commands:
+---------
+O db: Displays the database you are using
+O show dbs: Views the list of databases
+O use <db>: Switches databases
+O use myNewDatabase: Creates a new database
+
+O show collections: Lists all collections within the current database 
+O db.<collection>.find(): Find inside collection
+
+O db.myCollection.insertOne( ( x: 1 ) ): Creates a collection and database using the insertOne() operation
+O Ctrl + C: Terminates a running command or query
+O cls: Clears the console
+

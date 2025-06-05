@@ -1,0 +1,9 @@
+To start mongoDB server: 
+
+Way 1: 
+Go to C:\Program Files\MongoDB\Server\7.0>cd bin and click on mongod.exe
+
+Way 2:
+> Open windows cmd prompt
+> Go to C:\Program Files\MongoDB\Server\7.0\bin
+> mongod
