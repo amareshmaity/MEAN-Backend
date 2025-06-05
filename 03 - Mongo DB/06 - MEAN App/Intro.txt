@@ -1,0 +1,17 @@
+Steps:
+------
+
+1. Create 3 folders: Database, Frontend and Backend
+2. Go inside Frontend and create angular app: ng new user-app
+3. Go inside Backend and create dependencies: npm i express cors mongoose
+4. Go inside Database and create dependencies: npm i mongoose
+
+
+
+
+
+
+Run the application:
+--------------------
+1. Start the server: go to Backend and write command : node server
+2. Go to angular user-app > write command : ng s --open
