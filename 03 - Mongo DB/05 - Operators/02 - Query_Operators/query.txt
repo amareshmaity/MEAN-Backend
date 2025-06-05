@@ -1,0 +1,37 @@
+MongoDB Query Operators:
+There are many query operators that can be used to compare and reference document fields.
+
+
+--------------------------------------------------------------------------
+Comparison:
+The following operators can be used in queries to compare values:
+
+O $eq: Values are equal
+O $ne: Values are not equal
+O $gt: Value is greater than another value
+O $gte: Value is greater than or equal to another value
+O $lt: Value is less than another value
+O $lte: Value is less than or equal to another value
+O $in: Value is matched within an array
+
+
+
+
+--------------------------------------------------------------------------
+Logical:
+The following operators can logically compare multiple queries.
+
+O $and: Returns documents where both queries match
+O $or: Returns documents where either query matches
+O $nor: Returns documents where both queries fail to match
+O $not: Returns documents where the query does not match
+
+
+
+--------------------------------------------------------------------------
+Evaluation:
+The following operators assist in evaluating documents.
+
+O $regex: Allows the use of regular expressions when evaluating field values
+O $text: Performs a text search
+O $where: Uses a JavaScript expression to match documents

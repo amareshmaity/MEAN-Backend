@@ -1,0 +1,23 @@
+There are many update operators that can be used during document updates.
+
+----------------------------------
+Field:
+
+The following operators can be used to update fields:
+
+O $currentDate: Sets the field value to the current date
+O $inc: Increments the field value
+O $rename: Renames the field
+O $set: Sets the value of a field
+O $unset: Removes the field from the document
+
+
+--------------------------------------
+Array:
+
+The following operators assist with updating arrays.
+
+O $addToSet: Adds distinct elements to an array
+O $pop: Removes the first or last element of an array
+O $pull: Removes all elements from an array that match the query
+O $push: Adds an element to an array
