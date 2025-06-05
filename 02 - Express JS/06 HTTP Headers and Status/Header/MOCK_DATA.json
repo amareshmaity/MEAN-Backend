@@ -1,0 +1,18 @@
+[
+    {
+        "id": 1,
+        "first_name": "Therine",
+        "last_name": "Strafford",
+        "email": "tstrafford0@acquirethisname.com",
+        "gender": "Female",
+        "job_title": "Health Coach I"
+    },
+    {
+        "id": 2,
+        "first_name": "Seana",
+        "last_name": "Sterrie",
+        "email": "ssterrie1@hatena.ne.jp",
+        "gender": "Female",
+        "job_title": "Chief Design Engineer"
+    }
+]
