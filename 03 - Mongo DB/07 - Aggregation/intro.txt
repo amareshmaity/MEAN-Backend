@@ -1,0 +1,11 @@
+what is aggregation?
+--------------------
+Aggregation in MongoDB is a way to process a large number of documents in a collection by passing them through different stages, called a pipeline. The stages can filter, sort, group, reshape, and modify documents. Aggregation can be used to perform analytic operations, such as calculating aggregate values for groups of documents, or analyzing data changes over time. 
+
+Aggregation is similar to SQL's GROUP BY and related operators, as well as simple forms of self joins. It can be more powerful than using the find() command
+
+
+How to?
+------
+1. Create app.js 
+2. install mongoose: npm i mongoose
