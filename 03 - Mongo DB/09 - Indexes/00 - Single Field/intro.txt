@@ -1,0 +1,2 @@
+1. Install mongoose
+2. Create app.js
