@@ -1,0 +1,62 @@
+
+NPM:
+----
+O npm, or Node Package Manager, is a free, open-source software package manager and registry for Node.js projects. 
+O It's the world's largest software registry, with over 2.1 million packages for various applications, including front-end, robotics, and mobile apps.
+O It started as a way to download and manage dependencies of Node.js packages, but it has since become a tool used also in frontend JavaScript.
+
+
+Package Manager:
+----------------
+O A package manager is a collection of tools that help web developers install, update, and manage dependencies for their projects. 
+O Dependencies are external libraries or frameworks that provide features or functionality for a web app. 
+O Package managers can also help with configuring and removing software packages, and can store packages on a file system
+
+
+Notes: Yarn and pnpm are alternatives to npm cli. You can check them out as well.
+
+
+
+
+----------------------------------------------------------------
+
+NPM Commands:
+-------------
+> npm -v : see the version of npm
+> npm init : to initialize project, to create package.json file with step by step operation
+> npm init -y: to create package.json file by making all option yes at a time
+
+package.json file:
+-------------------
+O A package.json file is a JSON file that contains information about a Node.js project. It is typically located in the root directory of the project. The package.json file contains metadata about the project, such as its name, version, author, and license. It also lists the project's dependencies on other Node.js packages.
+
+O The package.json file is used by the npm package manager to install and manage the project's dependencies. When you run the npm install command, npm will read the package.json file and install the listed dependencies.
+
+O The package.json file can also be used to specify scripts that can be run with the npm run command. For example, you could create a script to start your Node.js application or to run your tests.
+
+O The package.json file is an important part of any Node.js project. It helps to keep track of the project's dependencies and makes it easy to install and manage them
+
+
+
+Other important command for npm:
+--------------------------------
+https://nodejs.org/en/learn/getting-started/an-introduction-to-the-npm-package-manager
+
+
+
+
+
+------------------------------------------------------------------------------------
+To automatically run server (you can not run server again and again when you do changes in codes): 
+
+    > install nodemon package: npm install nodemon
+    > go to package.json file and changes below:
+
+          "scripts": {
+                "start": "nodemon app.js", //nodemon instead of node
+          }
+
+
+
+
+
