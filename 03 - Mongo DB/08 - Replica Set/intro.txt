@@ -1,0 +1,142 @@
+1. Create a new .cfg file by copying mongod.cfg file and rename this mongodReplication.cfg and edit this with nodepad ++ at administrator. Inside mongodReplication.cfg change dbPath, path, port, and replication like below:
+
+# Where and how to store data.
+storage:
+  dbPath: C:\data\db0
+
+# where to write logging data.
+systemLog:
+  path:  C:\data\logs\mongod0.log
+
+# network interfaces
+net:
+  port: 27018
+
+replication:
+  replSetName: rs1
+
+
+2. Next copying mongodReplication.cfg file and create mongodReplication1.cfg file and edit this with nodepad++ at administrator. Inside mongodReplication1.cfg, change dbPath, path, port and replication like below:
+
+
+# Where and how to store data.
+storage:
+  dbPath: C:\data\db1
+
+# where to write logging data.
+systemLog:
+  path:  C:\data\logs\mongod1.log
+
+# network interfaces
+net:
+  port: 27019
+
+replication:
+  replSetName: rs1
+
+
+3. Next copying mongodReplication1.cfg file and create mongodReplication2.cfg file and edit this with nodepad++ at administrator. Inside mongodReplication2.cfg, change dbPath, path, port and replication like below:
+
+
+# Where and how to store data.
+storage:
+  dbPath: C:\data\db2
+
+# where to write logging data.
+systemLog:
+  path:  C:\data\logs\mongod2.log
+
+# network interfaces
+net:
+  port: 27020
+
+replication:
+  replSetName: rs1
+
+
+
+
+4. Create db0, db1, db2, logs folders inside C:\data
+
+5. To open the server use the command (different command prompt):
+  
+    C:\Program Files\MongoDB\Server\7.0\bin>mongod --config mongodRplication.cfg
+
+6. Next to open the server use the command (different command prompt):
+
+    C:\Program Files\MongoDB\Server\7.0\bin>mongod --config mongodRplication1.cfg
+
+
+7. Next to open the server use the command (different command prompt):
+
+    C:\Program Files\MongoDB\Server\7.0\bin>mongod --config mongodRplication2.cfg
+
+
+
+
+8. Start the port. Again in different command prompt use the command(open command prompt by searching in the window search bar): 
+
+    C:\Users\DELL>mongosh --port 27018
+
+
+9. To initiate replica set use the command: 
+
+  test> rs.initiate()
+
+
+  Get the result like below:
+
+    {
+      info2: 'no configuration specified. Using a default configuration for the set',
+      me: '127.0.0.1:27018',
+      ok: 1
+    }
+
+
+10. Add other(2nd) replica port (server) to the replica set
+
+  test> rs.add({host:"127.0.0.1:27019", priority:1, votes:1})
+
+
+  Get the result like below:
+
+  {
+      ok: 1,
+      '$clusterTime': {
+        clusterTime: Timestamp({ t: 1718515480, i: 1 }),
+        signature: {
+          hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+          keyId: Long('0')
+        }
+      },
+      operationTime: Timestamp({ t: 1718515480, i: 1 })
+  }
+
+
+11. Add another(3rd) replica port (server) to the replica set
+
+  test> rs.add({host:"127.0.0.1:27020", priority:0, votes:0})
+
+
+12. To check the status(see which is primary, and secondary replica and other status):
+
+  test> rs.starus()
+
+13. Open mongodb compas, connect with 27018 and see the replication server(primary and secondary replica set)
+
+  > open mongodb compas > click on three dot > click on connection info
+
+
+14. Now if you want current primary node transitions to a secondary state, then write the command:
+
+  > rs.stepDown();
+
+15. If you want to see the whole configuration, then write into the command prompt:
+
+  > var config = rs.config();
+
+16. To print this configuration write the command:
+
+  config.members.forEach(member => {
+    ...print(Host: ${member.host}, Priority: ${member.priority}, Votes: ${member.votes})
+  });
