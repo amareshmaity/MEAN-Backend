@@ -1,0 +1,168 @@
+
+1. Create 4 configuration file (sh011, sh012, sh021 and sh022) 
+
+2. Create configuration server (config server which store meta information about shards), Two replica of config server are csrs1.cfg, csrs2.cfg
+
+
+Note: it is required 2 replica nodes but here we use 2 nodes
+
+
+3. Create mongos.cfg. It is like as mongos.exe in "C:\Program Files\MongoDB\Server\7.0\bin\mongos.exe"
+
+4. Open another cmd and run below command to create necessary folders:
+
+    > mkdir c:\data\csrs\csrs1\db c:\data\csrs\csrs1\logs c:\data\csrs\csrs2\db c:\data\csrs\csrs2\logs
+
+    > mkdir c:\data\sh01\sh01\db c:\data\sh01\sh01\logs c:\data\sh01\sh02\db c:\data\sh01\sh02\logs
+
+    > mkdir c:\data\sh02\sh01\db c:\data\sh02\sh01\logs c:\data\sh02\sh02\db c:\data\sh02\sh02\logs
+
+    > mkdir c:\data\router\logs
+
+
+5. Start the servers:
+
+    > open new command promt from windows cmd
+        O Go to folder where sh011.cfg is located (D:\Learning\Coding\Web Development\My Tutorial\Backend\Mongo DB\10 - Sharding) and on the top path bar write cmd (windows command dialog box will be opened)
+
+    > Start the server: mongod --config sh011.cfg
+
+
+
+    > Again open a new command prompt and for start the server write:
+        > mongod --config sh012.cfg
+
+    > Again open a new command prompt and write (to Verify either the particular server is running or not):
+        > mongosh --port 27101
+
+        > Write below command to make sh011.cfg and sh012.cfg as replica set (inside sh01 shard)
+         rs.initiate(
+            {
+                _id: "sh01",
+                members: [
+                { _id: 0, host: "localhost:27101" },
+                { _id: 1, host: "localhost:27102" }
+                ]
+            }
+        );
+
+        > rs.conf();
+        > rs.status();
+
+
+----------------------------------------------------------------------------------------------------------
+o - If mongod is not recognized then follow the below step:
+
+    Step 1 : Add MongoDB to the System PATH
+
+    Open Environment Variables:
+    ---------------------------
+
+    > Right-click on "This PC" or "My Computer" on your desktop or in File Explorer.
+    > Select Properties.
+    > Click on Advanced system settings on the left.
+
+     or 
+
+    > Press Win + R, type sysdm.cpl, and press Enter to open System Properties.
+    > In the System Properties window, click the Environment Variables button.
+
+
+    Edit the PATH Variable:
+    -----------------------
+
+    > In the Environment Variables window, find the Path variable in the System variables section and select it.
+    Click Edit.
+
+    Add the MongoDB Bin Directory:
+    ------------------------------
+
+    > In the Edit Environment Variable window, click New and add the path to the MongoDB binaries directory (e.g., C:\Program Files\MongoDB\Server\<version>\bin).
+    > Click OK to close all dialog boxes.
+
+    Step 2 : Verify the PATH Update
+
+
+    > Open a new Command Prompt window.
+    > Type "mongod --version" and press Enter. This command should display the MongoDB server version if the PATH is set correctly.
+
+------------------------------------------------------------------------------------------------------------
+
+
+o - In different command prompt write:
+
+    D:\Web Development\Simplilearn\Class 3\Day 2\MongoDB\10 - Sharding>mongos --config mongos.cfg
+
+    The command mongos --config mongos.cfg is used to start a mongos instance with a configuration file. This configuration file, typically named mongos.cfg, contains various settings and parameters that configure how the mongos instance should operate. The mongos instance acts as a query router in a MongoDB sharded cluster, directing client requests to the appropriate shards.
+
+o - Now time to tell our clusters that you are the part of our shards.
+
+    > C:\Users\amare>mongosh --port 27000
+
+    Query Router is running in a particular port.
+    The command mongosh --port 27000 is used to start the MongoDB shell (mongosh) and connect to a MongoDB instance that is listening on port 27000.
+
+    > sh.addShard("sh01/localhost:27101,localhost:27102")
+    > sh.addShard("sh02/localhost:27201,localhost:27202")
+    > sh.status()
+
+    > sh.addShardTag("sh01","age_lt_25")
+    > sh.addShardTag("sh02","age_gte_25")
+    > sh.addTagRange("mydb.users",{"age":0},{"age":25},"age_lt_25");
+    > sh.addTagRange("mydb.users",{"age":25},{"age":MaxKey},"age_gte_25");
+    > sh.status()
+    > sh.enableSharding("mydb");
+    > use mydb
+
+  If command prompt is not work perfectly then cut it and open a new command prompt and write:
+
+    > C:\Users\amare>mongosh --port 27000
+    > sh.status()
+    > use mydb;
+    > db.createCollection("users");
+    > db.users.createIndex({ age: 1 });
+    > sh.shardCollection("mydb.users",{age:1});
+
+    > db.users.insertOne({ name: "Alice", age: 25 });
+    > db.users.insertOne({ name: "Bob", age: 30 });
+    > db.users.insertOne({ name: "Charlie", age: 35 });
+    > db.users.insertOne({ name: "Dave", age: 22 });
+
+o - Open MongoDB Compass and connect with "localhost:27201" and again open a new window and connect with "localhost:27101" and see the result.
+
+
+o - In current command prompt write:
+
+    > db.users.find({ age: { $gte: 24 } });
+    > db.users.getShardDistribution()
+
+
+
+
+
+
+
+
+    
+
+Sharding in MySQL
+------------------
+Sharding is a method for distributing large collection(dataset) and allocating it across multiple servers. MongoDB uses sharding to help deployment with very big data sets and high volume operations.
+
+Sharding combines more devices to carry data extension and the needs of read and write operations.
+
+Need for Sharding
+-----------------
+Database systems that have big data sets or high throughput requests can not be handled by a single server.
+
+For example, High query flows can drain the CPU limit of the server and large data set stress the I/O capacity of the disk drive.
+
+How does Sharding work?
+-----------------------
+Sharding determines the problem with horizontal scaling. It breaks the system dataset and store it over multiple servers, adding new servers to increase the volume as needed.
+
+Now, instead of one signal as primary, we have multiple servers called Shard. We have different routing servers that will route data to the shard servers.
+
+For example: Let say we have Data 1, Data 2, and Data 3 this will be going to the routing server which will route the data (i.e, Different Data will go to a particular Shard ). Each Shard holds some pieces of data.
+
+Here the configuration server will hold the metadata and it will configure the routing server to integrate the particular data to a shard however configure server is the MongoDB instance if it goes down then the entire server will go down, So it again has Replica Configure database.
