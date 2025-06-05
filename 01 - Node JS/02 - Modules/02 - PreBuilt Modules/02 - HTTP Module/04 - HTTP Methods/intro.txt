@@ -1,0 +1,127 @@
+HTTP Methods:
+-------------
+There are five useful methods of http are available:
+
+    - get
+    - post 
+    - put
+    - patch
+    - delete
+
+
+----------------------------------------------------------
+GET:
+----
+O The HTTP GET method is a request to a server that retrieves data or information about a resource. 
+O It's the most commonly used HTTP method and is designed to be safe, idempotent, and cacheable
+
+
+
+Here are some characteristics of GET requests:
+----------------------------------------------
+O Request body: 
+    > GET requests should not include data in the request body.(should not send data during request to server) 
+    > Sending a body or payload in a GET request may cause some implementations to reject the request.
+
+
+O Successful response:
+    > A successful GET request returns a 200 OK response code and a representation of the resource in the response body.
+
+
+O Resources requested: GET requests can be used to request any of the following resources:
+    > A webpage or HTML file
+    > An image or video
+    > A JSON document
+    > A CSS file or JavaScript file
+    > An XML file 
+
+
+
+Note:
+-----
+When we search for a particular url in browser, by default browser always send get request to server to fetch data from server.
+
+To verify it:
+> open browser
+> incogneto mode 
+> search for url
+> inspect > network tab > refresh browser > see request method
+
+
+
+
+-----------------------------------------------------------------
+POST:
+-----
+O The HTTP POST method sends data to a server in a request body, which the server can use to create or update a resource. 
+O For example, you might use POST to submit an HTML form or upload a file to a server
+
+
+
+Here are some things to know about POST requests:
+-------------------------------------------------
+O Request body:
+    > The data sent to the server is stored in the request body of the HTTP request. 
+    > The Content-Type header indicates the type of request body, which could be application/x-www-form-urlencoded or multipart/form-data.
+
+O Response:
+    > The server processes the request and sends a response back to the client, which may include object headers, a URL, or a URN.
+
+O Other characteristics:
+    > POST requests are never cached, don't remain in the browser history, and can't be bookmarked. 
+    > They also have no restrictions on data length
+
+
+
+
+
+
+-------------------------------------------------------------------
+PUT:
+----
+O The HTTP PUT method is used to create a new resource or replace an existing resource on a server. 
+O It's similar to the POST method, but it's idempotent, meaning that multiple PUT requests have the same effect as one. 
+O For example, successive identical POST requests may have additional effects, but successive PUT requests do not.
+
+
+Here are some things to know about the PUT method:
+--------------------------------------------------
+
+O Request body: 
+    > New values must be provided in the request body. 
+    > In some cases, you might need to upload a file to replace a resource.
+
+O URI: 
+    > If the URI refers to an existing resource, it will be modified. 
+    > If the URI doesn't point to an existing resource, the server can create a new resource with that URI.
+
+O Status code: A 201 status code is typically used for PUT requests. 
+
+
+
+
+
+
+------------------------------------------------------------------------------------
+Patch:
+------
+O The HTTP PATCH method is a request method that makes partial changes to an existing resource. 
+O It's similar to the "update" concept in CRUD and is useful when you want to update a resource without replacing the entire thing. 
+O For example, you can use PATCH to update only a few fields of a resource or to update a resource that has multiple fields but you only have access to some of them.
+O PATCH supports both Query String parameters and a Request Body.
+
+
+
+
+----------------------------------------------------------------------------------
+Delete:
+-------
+The HTTP DELETE method is a request method that deletes resources on a server. It's one of the most commonly used HTTP methods, along with GET, POST, PUT, and PATCH
+
+The DELETE method is idempotent, which means that if you call the same request multiple times, the first request will delete the resource and subsequent requests will return a 404 Not Found error. This is similar to throwing a file in the trash, once it's gone, it's gone.
+
+If the DELETE method is successful, the server can respond in different ways, including:
+
+    O 202 (Accepted): The action will likely succeed but has not yet been enacted
+    O 204 (No Content): The action has been enacted and no further information is to be supplied
+    O 200 (OK): The action has been enacted and the response message includes a representation describing the status 

@@ -1,0 +1,44 @@
+HTTP Module:
+------------
+O The HTTP module in Node.js is a built-in module that allows Node.js to transfer data over the Hyper Text Transfer Protocol (HTTP). 
+O It provides a set of powerful tools and functions that enable developers to create HTTP servers and clients, handle requests and responses efficiently, and build web applications and services.
+
+
+
+
+Here are some of the key features and functionalities of the HTTP module in Node.js:
+------------------------------------------------------------------------------------
+O Creating HTTP servers:
+    
+    The HTTP module allows developers to create HTTP servers that can listen for incoming requests from clients. These servers can be configured to handle different types of requests and provide appropriate responses.
+
+
+O Handling requests:
+
+    The HTTP module provides various methods and functions for handling incoming HTTP requests. Developers can define request handlers to process the requests and generate responses accordingly. These request handlers can be used to implement various functionalities, such as serving static files, processing dynamic content, or handling API requests.
+
+
+O Making HTTP requests:
+
+    The HTTP module also provides functionality for making HTTP requests to other servers. This allows Node.js applications to interact with external resources and retrieve data or send information over HTTP.
+
+
+O Managing connections:
+
+    The HTTP module helps developers manage HTTP connections efficiently. It provides various features for handling incoming and outgoing connections, such as connection pooling, timeout management, and error handling.
+
+
+O Supporting HTTP methods:
+
+    The HTTP module supports various HTTP methods, including GET, POST, PUT, DELETE, and others. This allows developers to implement different types of operations, such as retrieving resources, submitting data, updating information, or deleting resources.
+
+
+
+
+
+
+How to do?
+----------
+O Create package.json file: npm init -y
+O Create index.js file: Add necessary codes
+O Run the file: npm start or node index.js

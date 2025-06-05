@@ -1,0 +1,66 @@
+URL
+---
+URL stands for Uniform Resource Locator, and it's a unique address on the internet that points to a specific resource, such as a web page, image, or video file.
+
+Example: https://www.coderesh.com/
+
+
+
+Parts of URL:
+-------------
+O Protocol Identifier: here https
+
+    > Protocol is a set of rules which tells browser how to communicate
+    > In https, SSL certificate is there and request, response are encrypted here
+    > In http, SSL certificate are not there and it is less secure
+
+
+O Domain: www.coderesh.com
+
+    > It simply a user friendly name of IP address of a server (server is a high powered computer where a website runs)
+    > We cannot remember the IP address of a server, that's why we use domain name instead of IP address
+
+
+O Path: here /
+
+    > / it is a path of the home page of a website
+    > coderesh.com/about : /about is a path of about page of a website
+    > coderesh.com/contactus : /contactus is a path of contactus page of a website
+
+
+
+
+
+
+-----------------------------------------------------------------------------------------
+Query Parameters:
+----------------
+O Query parameters, also known as URL parameters or query strings, are key-value pairs that are added to the end of a URL to provide additional information to a web server. 
+O They appear to the right of the question mark (?) in a URL and are separated by an equals sign (=). 
+O Multiple parameters can be included by separating them with an ampersand (&) symbol.
+
+
+Example: https://www.coderesh.com/about?userid=1&a=2
+
+    O Information in above Example: userid of incoming request (of user) is 1 and value of parameter a is 2 
+    O This additional information is send to the server
+
+
+
+
+
+
+
+Install npm url:
+----------------
+> The URL module splits up a web address into readable parts.
+> Parse an address with the url.parse() method, and it will return a URL object with each part of the address as properties
+
+
+O Go to npmjs.com
+O Search for url
+
+Install:
+--------
+O go to VS terminal
+O npm i url

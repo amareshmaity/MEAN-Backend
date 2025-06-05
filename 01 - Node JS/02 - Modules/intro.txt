@@ -1,0 +1,9 @@
+Module:
+-------
+O A module is a chunk of code in an external file that performs a specific task or function. 
+O It is a separate entity within a program, allowing for modularity and code reusability. 
+O By encapsulating related code into modules, developers can organize their programs more efficiently and make them easier to maintain.
+
+O JavaScript modules allow you to break up your code into separate files.
+O This makes it easier to maintain a code-base.
+O Modules are imported from external files with the import/require statement.

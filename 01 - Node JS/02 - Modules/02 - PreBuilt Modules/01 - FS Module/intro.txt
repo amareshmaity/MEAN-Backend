@@ -1,0 +1,24 @@
+
+FS Module:
+----------
+The fs module in Node.js is a built-in module that allows you to interact with the file system. It provides an arsenal of functions to create, read, update, and delete files and directories.
+
+
+
+
+Here are some of the common uses for the fs module:
+
+O Reading files: You can use the fs.readFile() function to read the contents of a file.
+O Writing files: You can use the fs.writeFile() function to write data to a file.
+O Creating files: You can use the fs.createWriteStream() function to create a new file.
+O Updating files: You can use the fs.appendFile() function to append data to an existing file.
+O Deleting files: You can use the fs.unlink() function to delete a file.
+O Renaming files: You can use the fs.rename() function to rename a file.
+
+
+
+Note:
+-----
+To work with files, first you should import Node js fs module:
+
+    const fs = require("fs");

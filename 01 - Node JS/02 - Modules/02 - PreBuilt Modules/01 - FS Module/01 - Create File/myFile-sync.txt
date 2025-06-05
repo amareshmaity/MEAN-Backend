@@ -1,0 +1,1 @@
+Hello World!, I am a text file created with node js fs module
