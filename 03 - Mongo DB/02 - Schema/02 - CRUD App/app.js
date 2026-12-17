@@ -22,7 +22,7 @@ mongoose.connect("mongodb://127.0.0.1:27017/Mini_APP")  // return promises
 .then(() => console.log("MongoDB Connected"))           // if connected successfully
 .catch(err => console.log("Mongo Error : ", err));      // if occurs any error
 
-// Schema: Structure of the user data
+// Schema: Structure of the user data (blueprint)
 const userSchema = new mongoose.Schema({
     firstName: {
         type: String,    // type of first name is string
@@ -46,6 +46,7 @@ const userSchema = new mongoose.Schema({
 // timestamps: true => automatically insert current time in a document in database whenever a document is created or updated
 
 // Create user model
+// Compile into a Model (links to the "users" collection)
 const User = mongoose.model("user", userSchema); // user is the name of model (this will be our database collection name "users" automatically)
 
 
