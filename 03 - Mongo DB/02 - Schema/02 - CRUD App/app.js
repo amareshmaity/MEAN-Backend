@@ -22,7 +22,7 @@ mongoose.connect("mongodb://127.0.0.1:27017/Mini_APP")  // return promises
 .then(() => console.log("MongoDB Connected"))           // if connected successfully
 .catch(err => console.log("Mongo Error : ", err));      // if occurs any error
 
-// Schema: Structure of the user data (blueprint)
+// Schema: Structure of the user data (blueprint of ODM)
 const userSchema = new mongoose.Schema({
     firstName: {
         type: String,    // type of first name is string
