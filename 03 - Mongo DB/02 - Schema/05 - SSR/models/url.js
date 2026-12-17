@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-// url Schema
+// url Schema (Blueprint)
 const urlShcema = new mongoose.Schema({
 
     // for short id

@@ -50,6 +50,7 @@ For an example,
 
 * Enables reusable logic. Models support custom methods, middleware hooks (like hashing a password before .save()), and virtual properties in one central place.
 
+
 ## What to do?
 
 O Create schema
